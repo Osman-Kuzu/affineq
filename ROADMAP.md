@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_affineq.py` passes
 
 ## Later
-- [ ] Per-channel affine parameters
+- [x] Per-channel affine parameters
 - [ ] A rounding-mode flag
 
 ## Not in this repository

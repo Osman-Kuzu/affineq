@@ -15,5 +15,11 @@ class T(unittest.TestCase):
             m.affine_params([])
 
 
+    def test_channels(self):
+        out = m.quantize_channels([[0.0, 255.0], [5.0, 5.0]])
+        self.assertEqual(out[0][2], [0, 255])
+        self.assertEqual(out[1][1], 0)
+        self.assertEqual(out[1][2], [5, 5])
+
 if __name__ == "__main__":
     unittest.main()

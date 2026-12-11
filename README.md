@@ -38,3 +38,25 @@ The tests check the `0` and `255` endpoints, the round trip, and the empty-input
 One scale and one zero point for the whole vector. No per-channel parameters and no rounding-mode switch. Those are unchecked in `ROADMAP.md`. Standard library only. No weights file, no network.
 
 MIT.
+## Arguments
+
+```
+python affineq.py 0 255
+```
+
+```
+1.0 0
+[0, 255]
+```
+
+No arguments still prints the example above.
+
+`quantize_channels(rows)` fits a scale and a zero point to each row.
+
+```
+python -c "import affineq; print(affineq.quantize_channels([[0.0, 255.0], [5.0, 5.0]]))"
+```
+
+```
+[(1.0, 0, [0, 255]), (1.0, 0, [5, 5])]
+```
