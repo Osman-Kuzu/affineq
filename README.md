@@ -1,33 +1,40 @@
 # affineq
 
-Float weights do not fit in a byte without a scale and a zero point. affineq is unsigned affine quantization.
+Unsigned affine quantization into `0..255`. The mapping is `q = round(x / scale) + zero_point`.
 
-Field: Quantization.
+```python
+import affineq
 
-## Run
-
+scale, zp = affineq.affine_params([0.0, 255.0])  # 1.0, 0
+codes = affineq.quantize([0.0, 255.0], scale, zp)  # [0, 255]
+back = affineq.dequantize(codes, scale, zp)  # [0.0, 255.0]
 ```
-python affineq.py
-```
 
-## Output from this machine
+`python affineq.py` prints:
 
 ```
 1.0 0
 [0, 255]
 ```
 
-## Test
+## What it does
+
+`affine_params(xs)` takes the min and the max. If they differ, `scale = (max - min) / 255` and the zero point is `round(-min / scale)`, clamped to `0..255`. If every value is the same, the scale is `1.0` and the zero point is `0`.
+
+`quantize` rounds, adds the zero point, and clamps to a byte. `dequantize` subtracts the zero point and multiplies by the scale.
+
+Empty input and a non-positive scale raise `ValueError`.
+
+## Run the tests
 
 ```
 python -m unittest test_affineq.py
 ```
 
-Those tests passed before this commit.
+The tests check the `0` and `255` endpoints, the round trip, and the empty-input error.
 
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+One scale and one zero point for the whole vector. No per-channel parameters and no rounding-mode switch. Those are unchecked in `ROADMAP.md`. Standard library only. No weights file, no network.
 
+MIT.
